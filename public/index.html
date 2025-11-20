@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="LifeBoard - Your Personal Dashboard for Goals, Tasks, Vision, and Journal" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Tailwind CSS CDN - This is what makes all the styles work! -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Optional: Google Fonts for better typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'sans': ['Inter', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              primary: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                300: '#93c5fd',
+                400: '#60a5fa',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a',
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-in-out',
+              'slide-up': 'slideUp 0.3s ease-out',
+              'slide-right': 'slideRight 0.3s ease-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(10px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              slideRight: {
+                '0%': { transform: 'translateX(-10px)', opacity: '0' },
+                '100%': { transform: 'translateX(0)', opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Custom styles for enhanced appearance -->
+    <style>
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 3px;
+      }
+      
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+      
+      /* Smooth focus styles */
+      input:focus, textarea:focus, select:focus {
+        outline: none;
+        ring: 2px;
+        ring-color: #3b82f6;
+        ring-opacity: 50%;
+        border-color: #3b82f6;
+        transition: all 0.15s ease-in-out;
+      }
+      
+      /* Card hover effects */
+      .card-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        transition: all 0.2s ease-in-out;
+      }
+      
+      /* Button hover effects */
+      .btn-hover:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        transition: all 0.15s ease-in-out;
+      }
+      
+      /* Loading animation for images */
+      img {
+        transition: opacity 0.3s ease-in-out;
+      }
+      
+      /* Progress bar animation */
+      .progress-bar {
+        transition: width 0.5s ease-in-out;
+      }
+      
+      /* Modal backdrop blur effect */
+      .modal-backdrop {
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
+      
+      /* Checkbox custom styling */
+      input[type="checkbox"] {
+        accent-color: #10b981;
+      }
+      
+      /* Range slider styling */
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+        cursor: pointer;
+      }
+      
+      input[type="range"]::-webkit-slider-track {
+        background: #e2e8f0;
+        height: 6px;
+        border-radius: 3px;
+      }
+      
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        background: #3b82f6;
+        height: 18px;
+        width: 18px;
+        border-radius: 50%;
+        border: 2px solid white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+      }
+      
+      input[type="range"]::-moz-range-track {
+        background: #e2e8f0;
+        height: 6px;
+        border-radius: 3px;
+        border: none;
+      }
+      
+      input[type="range"]::-moz-range-thumb {
+        background: #3b82f6;
+        height: 18px;
+        width: 18px;
+        border-radius: 50%;
+        border: 2px solid white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+      }
+      
+      /* Print styles */
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+      }
+      
+      /* Mobile optimizations */
+      @media (max-width: 768px) {
+        .mobile-padding {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+      }
+      
+      /* Dark mode support (optional) */
+      @media (prefers-color-scheme: dark) {
+        .dark-mode-support {
+          color-scheme: dark;
+        }
+      }
+    </style>
+    
+    <title>LifeBoard - Personal Dashboard</title>
+  </head>
+  <body class="bg-gray-50 antialiased">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    
+    <!-- Optional: Add some loading animation while React loads -->
+    <script>
+      // Simple loading indicator
+      if (document.getElementById('root').children.length === 0) {
+        document.getElementById('root').innerHTML = `
+          <div class="flex items-center justify-center min-h-screen bg-gray-50">
+            <div class="text-center">
+              <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+              <p class="text-gray-600 font-medium">Loading LifeBoard...</p>
+            </div>
+          </div>
+        `;
+      }
+    </script>
+  </body>
+</html>
